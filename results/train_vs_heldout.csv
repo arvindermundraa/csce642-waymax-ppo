@@ -1,0 +1,4 @@
+method,scenes (training),collision % (training),offroad % (training),success % (training),scenes (held-out),collision % (held-out),offroad % (held-out),success % (held-out)
+Hand-designed,478,10.5,2.7,81.4,288,7.3,3.8,85.8
+PPO balanced,478,24.3 ± 1.2,3.8 ± 0.4,69.4 ± 1.6,288,28.6 ± 1.1,4.2 ± 0.3,66.6 ± 0.9
+PPO + lead/TTC/red terms,478,10.0 ± 0.5,7.3 ± 1.1,77.7 ± 0.9,288,9.5 ± 2.7,7.8 ± 1.2,81.8 ± 2.8
