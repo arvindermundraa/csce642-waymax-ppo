@@ -14,7 +14,8 @@ driving the ego, and the logged human trajectory, on the same held-out scenes.
 Everything is in one notebook, **`csce642_waymax_ppo.ipynb`**, saved with the outputs of
 the full run: data analysis, environment, reward, PPO, the reference controllers, all
 four experiments from the proposal, statistics, failure analysis, stretch goals, a
-follow-up that fixes the main failure, and the written findings (section 15).
+follow-up that fixes the main failure, and a summary with limitations (section 15). The
+findings for each experiment are written directly under its results.
 
 ## Notebook contents
 
@@ -37,7 +38,7 @@ follow-up that fixes the main failure, and the written findings (section 15).
     on intersection scenes (3 seeds each)
 14. Improving the policy: lead-vehicle features, time-to-collision and red-light terms,
     and training on mixed traffic
-15. Findings
+15. Summary and limitations
 
 ## Running it
 
@@ -106,9 +107,10 @@ PPO: mean ± sd over 3 seeds; brackets are 95 % bootstrap CIs.
   is mostly in waiting scenes (46.7 % vs 6.7 % collisions): PPO does not learn to wait.
   In driving scenes it is closer (15.7 % vs 7.7 %, progress 98 % vs 96 %).
 - **H2 reversed.** Replay-trained policies collide *less* with reactive IDM traffic
-  (balanced 28.6 → 26.3 %, safety 21.4 → 14.0 %), as in the Waymax paper's DQN ablation. This is with our own IDM agents; with
-  Waymax's `IDMRoutePolicy` the one run we checked shows no clear change (30.9 % vs 30.2 %);
-  IDM-trained policies do worse on replayed traffic (33.0 %).
+  (balanced 28.6 → 26.3 %, safety 21.4 → 14.0 %), as in the Waymax paper's DQN ablation. This is with our own IDM agents. With
+  Waymax's `IDMRoutePolicy` (all three seeds, `results/h2_waymax_idm.csv`) the change has no
+  consistent direction: balanced 28.6 → 31.4 %, safety 21.4 → 17.7 %. IDM-trained policies
+  do worse on replayed traffic (33.0 %).
 - **H3 supported.** Collisions fall 54.2 → 28.6 → 21.4 % as the penalty weight goes
   10 → 50 → 200, progress in driving scenes falls 105 → 98 → 73 %, and the safety-focused
   policy stalls in 14.5 % of driving scenes (all three seeds).
@@ -129,6 +131,15 @@ PPO: mean ± sd over 3 seeds; brackets are 95 % bootstrap CIs.
   (`results/classifier_check.csv`). Most off-road events of the faster policies happen
   after the ego has passed the end of the logged path; within the logged path all
   methods are between 0.3 % and 3.2 % (`results/offroad_context.csv`).
+- **At-fault collisions.** Leaving out collisions where a replayed car strikes the ego from
+  behind gives 4.5 % for the hand-designed controller, 27.1 % for PPO balanced and 8.2 % for
+  the policy with lead/TTC/red terms (11 vs 5 scenes against the controller, p = 0.21);
+  the route-frame and mixed-traffic versions are significantly worse than the controller
+  on this measure (`results/at_fault.csv`, `results/at_fault_paired_tests.csv`).
+- **Training against held-out scenes.** PPO balanced collides in 24.3 % of its 478 training
+  scenes and 28.6 % of the held-out ones; the policy with lead/TTC/red terms in 10.0 % and
+  9.5 %. The policies do not memorise their training scenes
+  (`results/train_vs_heldout.csv`).
 
 Full tables (driving, waiting, turning and intersection slices, IDM traffic, stretch
 goals, the section 14 policies) are in `results/tables.md`; figures are in `figures/`.
@@ -158,6 +169,9 @@ videos/                    rendered episodes (local only)
   observations and microscopic simulations. Physical Review E 62(2).
 - Peng et al. (2024). Improving agent behaviors with RL fine-tuning for autonomous
   driving. ECCV.
+- Lu et al. (2022). Discovered policy optimisation. NeurIPS 35. Its code, PureJaxRL
+  (https://github.com/luchris429/purejaxrl), is CleanRL's PPO written in JAX; the layout
+  of our compiled PPO update is the same.
 
 ```bibtex
 @inproceedings{waymax,
