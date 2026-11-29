@@ -106,7 +106,7 @@ PPO: mean ± sd over 3 seeds; brackets are 95 % bootstrap CIs.
   original setting (balanced: 68 scenes where only PPO collides vs 9, McNemar p < 0.001). The gap
   is mostly in waiting scenes (46.7 % vs 6.7 % collisions): PPO does not learn to wait.
   In driving scenes it is closer (15.7 % vs 7.7 %, progress 98 % vs 96 %).
-- **H2 reversed.** Replay-trained policies collide *less* with reactive IDM traffic
+- **H2 not supported.** Replay-trained policies collide *less* with reactive IDM traffic
   (balanced 28.6 → 26.3 %, safety 21.4 → 14.0 %), as in the Waymax paper's DQN ablation. This is with our own IDM agents. With
   Waymax's `IDMRoutePolicy` (all three seeds, `results/h2_waymax_idm.csv`) the change has no
   consistent direction: balanced 28.6 → 31.4 %, safety 21.4 → 17.7 %. IDM-trained policies
