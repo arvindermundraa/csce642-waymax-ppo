@@ -1,7 +1,7 @@
 # Learning Safe Closed-Loop Driving Policies with PPO in Waymax
 
 CSCE 642 Deep Reinforcement Learning, course project
-Debmalya Chatterjee and Arvinder Singh Mundra
+Arvinder Singh Mundra and Debmalya Chatterjee
 
 We train a PPO policy that drives one car (the ego) in closed loop through real scenes
 from the Waymo Open Motion Dataset (WOMD) with the Waymax simulator, and compare it with
