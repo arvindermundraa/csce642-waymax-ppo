@@ -9,7 +9,7 @@ a hand-designed controller (pure pursuit with IDM speed control), Waymax's IDM p
 driving the ego, and the logged human trajectory, on the same held-out scenes.
 
 - Code: https://github.com/arvindermundraa/csce642-waymax-ppo
-- Video (5 min): VIDEO-URL-TO-BE-ADDED
+- Video (5 min): https://youtu.be/zIPujvDP3oE
 
 Everything is in one notebook, **`csce642_waymax_ppo.ipynb`**, saved with the outputs of
 the full run: data analysis, environment, reward, PPO, the reference controllers, all
