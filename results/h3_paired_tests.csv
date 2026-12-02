@@ -1,0 +1,4 @@
+comparison,scenes only A collides,scenes only B collides,McNemar p,success diff (pts),95% CI
+PPO balanced vs PPO progress-focused,10,81,<0.001,34.5,"[30.0, 39.1]"
+PPO safety-focused vs PPO balanced,23,48,0.004,-13.1,"[-19.1, -7.1]"
+PPO safety-focused vs PPO progress-focused,19,115,<0.001,21.4,"[14.5, 28.5]"

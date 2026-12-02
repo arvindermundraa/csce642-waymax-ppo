@@ -1,6 +1,8 @@
 comparison,scenes only A at fault,scenes only B at fault,McNemar p
 PPO balanced vs Hand-designed,66,2,<0.001
+PPO progress-focused vs Hand-designed,138,8,<0.001
 PPO safety-focused vs Hand-designed,31,6,<0.001
+"PPO balanced, trained with IDM vs Hand-designed",61,2,<0.001
 PPO + lead/TTC/red terms vs Hand-designed,11,5,0.210
 "PPO + lead/TTC/red terms, route frame vs Hand-designed",15,3,0.008
 "PPO + lead/TTC/red terms, mixed traffic vs Hand-designed",15,5,0.041
