@@ -9,7 +9,9 @@ chex>=0.1.86
 dm-env
 dm-tree
 immutabledict
-tensorflow-cpu>=2.15   # only used to parse the WOMD tfrecords
+# only used to parse the WOMD tfrecords; tensorflow-cpu has no macOS wheels for current versions
+tensorflow-cpu>=2.15; sys_platform != "darwin"
+tensorflow>=2.15; sys_platform == "darwin"
 numpy
 pandas
 scipy
